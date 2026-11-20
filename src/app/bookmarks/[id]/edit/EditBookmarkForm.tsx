@@ -36,7 +36,13 @@ export default function EditBookmarkForm({
                     />
                 </label>
                 {state.fieldErrors.title && (
-                    <p id="bookmark-title-error" role="alert">{state.fieldErrors.title}</p>
+                    <p
+                        id="bookmark-title-error"
+                        className="text-red-600"
+                        role="alert"
+                    >
+                        {state.fieldErrors.title}
+                    </p>
                 )}
                 <label className="grid gap-1 text-slate-900">
                     URL
@@ -51,7 +57,13 @@ export default function EditBookmarkForm({
                     />
                 </label>
                 {state.fieldErrors.url && (
-                    <p id="bookmark-url-error" role="alert">{state.fieldErrors.url}</p>
+                    <p
+                        id="bookmark-url-error"
+                        className="text-red-600"
+                        role="alert"
+                    >
+                        {state.fieldErrors.url}
+                    </p>
                 )}
                 <label className="grid gap-1 text-slate-900">
                     Description
@@ -65,7 +77,13 @@ export default function EditBookmarkForm({
                     />
                 </label>
                 {state.fieldErrors.description && (
-                    <p id="bookmark-description-error" role="alert">{state.fieldErrors.description}</p>
+                    <p
+                        id="bookmark-description-error"
+                        className="text-red-600"
+                        role="alert"
+                    >
+                        {state.fieldErrors.description}
+                    </p>
                 )}
                 <label className="grid gap-1 text-slate-900">
                     Category
@@ -80,7 +98,13 @@ export default function EditBookmarkForm({
                     />
                 </label>
                 {state.fieldErrors.category && (
-                    <p id="bookmark-category-error" role="alert">{state.fieldErrors.category}</p>
+                    <p
+                        id="bookmark-category-error"
+                        className="text-red-600"
+                        role="alert"
+                    >
+                        {state.fieldErrors.category}
+                    </p>
                 )}
                 <SaveBookmarkButton />
             </form>
