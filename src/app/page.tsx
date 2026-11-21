@@ -1,5 +1,5 @@
 import BookmarkBrowserLoader from "@/src/components/BookmarkBrowserLoader";
-import BookmarkForm from "@/src/components/BookmarkForm";
+import AddBookmarkForm from "@/src/components/AddBookmarkForm";
 import { Suspense } from "react";
 
 export default async function HomePage() {
@@ -45,7 +45,7 @@ export default async function HomePage() {
                 Save and organize your favorite resources.
             </p>
 
-            <BookmarkForm />
+            <AddBookmarkForm />
 
             <Suspense fallback={<p className="mt-8 text-slate-400">Loading bookmarks...</p>}>
                 <BookmarkBrowserLoader />

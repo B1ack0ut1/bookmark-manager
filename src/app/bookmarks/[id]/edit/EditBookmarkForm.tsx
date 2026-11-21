@@ -15,7 +15,10 @@ export default function EditBookmarkForm({
         submitted: null,
     });
 
+    const submittedTitle = state.submitted?.get("title");
     const submittedUrl = state.submitted?.get("url");
+    const submittedDescription = state.submitted?.get("description");
+    const submittedCategory = state.submitted?.get("category");
 
     return (
             <form 
@@ -29,9 +32,17 @@ export default function EditBookmarkForm({
                         className="p-3 rounded border border-slate-300 bg-white"
                         type="text"
                         name="title"
-                        defaultValue={bookmark.title}
+                        defaultValue={
+                            typeof submittedTitle === "string"
+                            ? submittedTitle
+                            : bookmark.title
+                        }
                         aria-invalid={Boolean(state.fieldErrors.title)}
-                        aria-describedby={state.fieldErrors.title ? "bookmark-title-error" : undefined}
+                        aria-describedby={
+                            state.fieldErrors.title 
+                            ? "bookmark-title-error" 
+                            : undefined
+                        }
                         required
                     />
                 </label>
@@ -50,9 +61,17 @@ export default function EditBookmarkForm({
                         className="p-3 rounded border border-slate-300 bg-white"
                         type="url"
                         name="url"
-                        defaultValue={typeof submittedUrl === "string" ? submittedUrl : bookmark.url}
+                        defaultValue={
+                            typeof submittedUrl === "string" 
+                            ? submittedUrl 
+                            : bookmark.url
+                        }
                         aria-invalid={Boolean(state.fieldErrors.url)}
-                        aria-describedby={state.fieldErrors.url ? "bookmark-url-error" : undefined}
+                        aria-describedby={
+                            state.fieldErrors.url 
+                            ? "bookmark-url-error" 
+                            : undefined
+                        }
                         required
                     />
                 </label>
@@ -70,9 +89,17 @@ export default function EditBookmarkForm({
                     <textarea
                         className="p-3 rounded border border-slate-300 bg-white"
                         name="description"
-                        defaultValue={bookmark.description}
+                        defaultValue={
+                            typeof submittedDescription === "string"
+                            ? submittedDescription
+                            : bookmark.description
+                        }
                         aria-invalid={Boolean(state.fieldErrors.description)}
-                        aria-describedby={state.fieldErrors.description ? "bookmark-description-error" : undefined}
+                        aria-describedby={
+                            state.fieldErrors.description 
+                            ? "bookmark-description-error" 
+                            : undefined
+                        }
                         required
                     />
                 </label>
@@ -91,9 +118,17 @@ export default function EditBookmarkForm({
                         className="p-3 rounded border border-slate-300 bg-white"
                         type="text"
                         name="category"
-                        defaultValue={bookmark.category}
+                        defaultValue={
+                            typeof submittedCategory === "string" 
+                            ? submittedCategory
+                            : bookmark.category
+                        }
                         aria-invalid={Boolean(state.fieldErrors.category)}
-                        aria-describedby={state.fieldErrors.category ? "bookmark-category-error" : undefined}
+                        aria-describedby={
+                            state.fieldErrors.category 
+                            ? "bookmark-category-error" 
+                            : undefined
+                        }
                         required
                     />
                 </label>

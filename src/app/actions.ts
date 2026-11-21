@@ -11,6 +11,8 @@ type EditBookmarkState = {
     submitted: FormData | null;
 }
 
+type CreateBookmarkState = EditBookmarkState;
+
 type ValidationResult =
     | { success: false; fieldErrors: EditBookmarkState["fieldErrors"] }
     | {
@@ -23,37 +25,36 @@ type ValidationResult =
         }
     }
 
-export async function createBookmark(formData: FormData) {
-    const title = formData.get("title");
-    const url = formData.get("url");
-    const description = formData.get("description");
-    const category = formData.get("category");
+export async function createBookmark(
+    _previousState: CreateBookmarkState,
+    formData: FormData
+): Promise<CreateBookmarkState> {
 
-    if (
-        typeof title !== "string" || !title.trim() ||
-        typeof url !== "string" || !url.trim() ||
-        typeof description !== "string" || !description.trim() ||
-        typeof category !== "string" || !category.trim()
-    ) {
-        throw new Error("Fill in all Bookmark fields.");
-    }
+    const validation = validateBookmark(formData);
 
-    const parsedUrl = new URL(url.trim());
-
-    if (parsedUrl.protocol !== "http:" && parsedUrl.protocol !== "https:") {
-        throw new Error("Use a http or https URL.");
+    if (!validation.success) {
+        return {
+            fieldErrors: validation.fieldErrors,
+            submitted: formData,
+        }
     }
 
     await prisma.bookmark.create({
         data: {
-            title: title.trim(),
-            url: parsedUrl.href,
-            description: description.trim(),
-            category: category.trim(),
+            title: validation.data.title,
+            url: validation.data.url.href,
+            description: validation.data.description,
+            category: validation.data.category,
         }
     });
-
+    
+    // revalidatePath("/");
     refresh();
+
+    return {
+        fieldErrors: {},
+        submitted: null,
+    }
 }
 
 export async function setBookmarkFavorite(formData: FormData) {
@@ -137,8 +138,8 @@ export async function updateBookmark(
         }
     });
 
-    revalidatePath("/");
-    revalidatePath(`/bookmarks/${id}/edit`)
+    // revalidatePath("/");
+    // revalidatePath(`/bookmarks/${id}/edit`)
     redirect("/");
 }
 
