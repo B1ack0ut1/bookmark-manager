@@ -6,4 +6,5 @@ export type Bookmark = {
   category: string;
   favorite?: boolean;
   updatedAt: Date;
+  tags: string[];
 };

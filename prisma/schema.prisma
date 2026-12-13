@@ -13,11 +13,28 @@ datasource db {
 }
 
 model Bookmark {
-  id          Int       @id @default(autoincrement())
-  title       String
-  url         String
-  description String
-  category    String
-  favorite    Boolean   @default(false)
-  updatedAt   DateTime  @default(now()) @updatedAt
+  id            Int             @id @default(autoincrement())
+  title         String
+  url           String
+  description   String
+  category      String
+  favorite      Boolean         @default(false)
+  updatedAt     DateTime        @default(now()) @updatedAt
+  bookmarkTags  BookmarkTag[]
+}
+
+model Tag {
+  id            Int             @id @default(autoincrement())
+  name          String          @unique
+  bookmarkTags  BookmarkTag[]
+}
+
+model BookmarkTag {
+  bookmarkId  Int
+  tagId       Int
+
+  bookmark    Bookmark  @relation(fields: [bookmarkId], references: [id])
+  tag         Tag       @relation(fields: [tagId], references: [id])
+
+  @@id([bookmarkId, tagId])
 }
