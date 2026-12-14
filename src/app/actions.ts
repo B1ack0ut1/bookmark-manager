@@ -22,6 +22,7 @@ type ValidationResult =
             url: URL;
             description: string;
             category: string;
+            tags: string[];
         }
     }
 
@@ -45,6 +46,16 @@ export async function createBookmark(
             url: validation.data.url.href,
             description: validation.data.description,
             category: validation.data.category,
+            bookmarkTags: {
+                create: validation.data.tags.map((name) => ({
+                    tag: {
+                        connectOrCreate: {
+                            where: { name },
+                            create: { name },
+                        }
+                    }
+                }))
+            }
         }
     });
     
@@ -148,6 +159,7 @@ function validateBookmark(formData: FormData): ValidationResult {
     const url = formData.get("url");
     const description = formData.get("description");
     const category = formData.get("category");
+    const tagsInput = formData.get("tags");
 
     const fieldErrors: EditBookmarkState["fieldErrors"] = {};
 
@@ -173,9 +185,10 @@ function validateBookmark(formData: FormData): ValidationResult {
     if (!trimmedUrl) {
         fieldErrors.url = "Enter a url."
     } else {
-        parsedUrl = new URL(trimmedUrl);
 
         try {
+            parsedUrl = new URL(trimmedUrl);
+
             if (!["http:", "https:"].includes(parsedUrl.protocol)) {
                 fieldErrors.url = "Use an http or https URL.";
             }
@@ -184,6 +197,10 @@ function validateBookmark(formData: FormData): ValidationResult {
             fieldErrors.url = "Enter a valid url.";
         }
     }
+
+    const trimmedTagsString = typeof tagsInput === "string" ? tagsInput.trim() : "";
+
+    const tagNames = parseTags(trimmedTagsString);
 
     if (Object.keys(fieldErrors).length > 0) {
         return {
@@ -207,6 +224,16 @@ function validateBookmark(formData: FormData): ValidationResult {
             url: parsedUrl,
             description: trimmedDescription,
             category: trimmedCategory,
+            tags: tagNames,
         }
     }
+}
+
+function parseTags(value: string): string[] {
+    return [... new Set(
+        value
+            .split(",")
+            .map((tag) => tag.trim())
+            .filter((tag) => tag.length > 0)
+    )];
 }

@@ -13,6 +13,7 @@ export default function BookmarkForm() {
     const submittedUrl = state.submitted?.get("url");
     const submittedDescription = state.submitted?.get("description");
     const submittedCategory = state.submitted?.get("category");
+    const submittedTags = state.submitted?.get("tags");
 
     return (
         <form action={formAction} className="mt-6 grid max-w-lg gap-3">
@@ -134,6 +135,19 @@ export default function BookmarkForm() {
                         {state.fieldErrors.category}
                     </p>
                 )}
+            <label className="grid gap-1 text-slate-900">
+                Tags
+                <input
+                    name="tags"
+                    className="rounded border border-slate-200 bg-white p-2"
+                    defaultValue={
+                        typeof submittedTags === "string"
+                        ? submittedTags
+                        : ""
+                    }
+                    placeholder="React, Typescript, Documentation"
+                />
+            </label>
             <button
                 type="submit"
                 className="justify-self-start rounded bg-slate-800 px-4 py-2 text-white cursor-pointer hover:bg-slate-700 transition-colors duration-150 ease-in-out"

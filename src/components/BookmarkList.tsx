@@ -21,6 +21,7 @@ export default function BookmarkList({
                         description={bookmark.description}
                         category={bookmark.category}
                         favorite={bookmark.favorite}
+                        tags={bookmark.tags}
                     />
                 ))}
         </div>

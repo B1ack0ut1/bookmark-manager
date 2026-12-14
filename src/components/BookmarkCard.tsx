@@ -3,7 +3,7 @@ import { setBookmarkFavorite, deleteBookmark } from "@/src/app/actions";
 import Link from "next/link";
 
 type BookmarkCardProps = Pick<Bookmark,
-    "id" | "title" | "url" | "description" | "category" | "favorite"
+    "id" | "title" | "url" | "description" | "category" | "favorite" | "tags"
     >;
 
 export default function BookmarkCard({
@@ -12,7 +12,8 @@ export default function BookmarkCard({
     url,
     description,
     category,
-    favorite
+    favorite,
+    tags
 }: BookmarkCardProps) {
     return (
         <div className="rounded-lg border border-slate-200 bg-white p-4">
@@ -48,6 +49,18 @@ export default function BookmarkCard({
             <p className="mt-2 text-sm text-slate-500">
                 {category}
             </p>
+            {tags.length > 0 && (
+                <div className="flex flex-wrap gap-2">
+                    {tags.map((tag) => (
+                        <span
+                            key={tag}
+                            className="rounded-full bg-slate-900 px-2 py-1 text-xs text-slate-700"
+                        >
+                            {tag}
+                        </span>
+                    ))}
+                    </div>
+            )}
             <div>
                 <a
                     href={url}
