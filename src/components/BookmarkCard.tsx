@@ -50,11 +50,11 @@ export default function BookmarkCard({
                 {category}
             </p>
             {tags.length > 0 && (
-                <div className="flex flex-wrap gap-2">
+                <div className="mt-2 flex flex-wrap gap-2">
                     {tags.map((tag) => (
                         <span
                             key={tag}
-                            className="rounded-full bg-slate-900 px-2 py-1 text-xs text-slate-700"
+                            className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700"
                         >
                             {tag}
                         </span>

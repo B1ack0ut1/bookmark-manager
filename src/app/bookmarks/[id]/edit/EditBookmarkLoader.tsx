@@ -1,4 +1,5 @@
 import type { EditBookmarkPageProps } from "./page";
+import type { Bookmark } from "@/src/types/bookmark";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import EditBookmarkForm from "./EditBookmarkForm";
@@ -11,13 +12,33 @@ export default async function EditBookmarkLoader({ params }: EditBookmarkPagePro
         notFound();
     }
 
-    const bookmark = await prisma.bookmark.findUnique({
+    const record = await prisma.bookmark.findUnique({
         where: { id },
+        include: {
+            bookmarkTags: {
+                include: {
+                    tag: true,
+                }
+            }
+        }
     })
 
-    if (!bookmark) {
+    if (!record) {
         notFound();
     }
+
+    const bookmark : Bookmark = {
+        id: record.id,
+        title: record.title,
+        url: record.url,
+        description: record.description,
+        category: record.category,
+        favorite: record.favorite,
+        updatedAt: record.updatedAt,
+        tags: record.bookmarkTags.map(
+            (bookmarkTag) => bookmarkTag.tag.name
+        ),
+    };
 
     return (
         <EditBookmarkForm

@@ -146,7 +146,18 @@ export async function updateBookmark(
             url: validation.data.url.href,
             description: validation.data.description,
             category: validation.data.category,
-        }
+            bookmarkTags: {
+                deleteMany: {},
+                create: validation.data.tags.map((name) => ({
+                    tag: {
+                        connectOrCreate: {
+                            where: { name },
+                            create: { name },
+                        },
+                    },
+                })),
+            },
+        },
     });
 
     // revalidatePath("/");

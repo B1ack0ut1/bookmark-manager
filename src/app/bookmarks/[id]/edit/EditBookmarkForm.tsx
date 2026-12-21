@@ -19,6 +19,7 @@ export default function EditBookmarkForm({
     const submittedUrl = state.submitted?.get("url");
     const submittedDescription = state.submitted?.get("description");
     const submittedCategory = state.submitted?.get("category");
+    const submittedTags = state.submitted?.get("tags");
 
     return (
             <form 
@@ -141,6 +142,18 @@ export default function EditBookmarkForm({
                         {state.fieldErrors.category}
                     </p>
                 )}
+                <label className="grid gap-1 text-slate-900">
+                    Tags
+                    <input
+                        className="p-3 rounded border border-slate-300 bg-white"
+                        name="tags"
+                        defaultValue={
+                            typeof submittedTags === "string"
+                                ? submittedTags
+                                : bookmark.tags.join(", ")
+                        }
+                    />
+                </label>
                 <SaveBookmarkButton />
             </form>
     )
