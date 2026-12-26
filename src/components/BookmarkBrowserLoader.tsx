@@ -1,5 +1,7 @@
 import { prisma } from "@/lib/prisma";
+import type { Bookmark } from "../types/bookmark";
 import BookmarkBrowser from "@/src/components/BookmarkBrowser";
+import { toBookmark } from "@/lib/bookmark-mapper";
 
 export default async function BookmarkBrowserLoader() {
     const records = await prisma.bookmark.findMany({
@@ -15,18 +17,7 @@ export default async function BookmarkBrowserLoader() {
         }
     });
 
-    const bookmarks = records.map((record) => ({
-        id: record.id,
-        title: record.title,
-        url: record.url,
-        description: record.description,
-        category: record.category,
-        favorite: record.favorite,
-        updatedAt: record.updatedAt,
-        tags: record.bookmarkTags.map(
-            (bookmarkTag) => bookmarkTag.tag.name
-        ),
-    }))
+    const bookmarks : Bookmark[] = records.map(toBookmark);
 
     return <BookmarkBrowser bookmarks={bookmarks} />;
 }

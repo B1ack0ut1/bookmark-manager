@@ -3,6 +3,7 @@ import type { Bookmark } from "@/src/types/bookmark";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import EditBookmarkForm from "./EditBookmarkForm";
+import { toBookmark } from "@/lib/bookmark-mapper";
 
 export default async function EditBookmarkLoader({ params }: EditBookmarkPageProps) {
     const { id: rawId } = await params;
@@ -27,19 +28,7 @@ export default async function EditBookmarkLoader({ params }: EditBookmarkPagePro
         notFound();
     }
 
-    const bookmark : Bookmark = {
-        id: record.id,
-        title: record.title,
-        url: record.url,
-        description: record.description,
-        category: record.category,
-        favorite: record.favorite,
-        updatedAt: record.updatedAt,
-        tags: record.bookmarkTags.map(
-            (bookmarkTag) => bookmarkTag.tag.name
-        ),
-    };
-
+    const bookmark : Bookmark = toBookmark(record);
     return (
         <EditBookmarkForm
             key={`${bookmark.id}-${bookmark.updatedAt.toISOString()}`}
