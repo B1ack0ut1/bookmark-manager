@@ -1,14 +1,16 @@
 import type { Prisma } from "@/generated/prisma/client";
 import type { Bookmark } from "@/src/types/bookmark";
 
-type PrismaBookmark = Prisma.BookmarkGetPayload<{
-    include: {
-        bookmarkTags: {
-            include: {
-                tag: true,
-            }
+export const bookmarkWithTags = {
+    bookmarkTags: {
+        include: {
+            tag: true,
         }
     }
+} satisfies Prisma.BookmarkInclude;
+
+type PrismaBookmark = Prisma.BookmarkGetPayload<{
+    include: typeof bookmarkWithTags
 }>;
 
 export function toBookmark(record: PrismaBookmark): Bookmark {

@@ -3,7 +3,7 @@ import type { Bookmark } from "@/src/types/bookmark";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import EditBookmarkForm from "./EditBookmarkForm";
-import { toBookmark } from "@/lib/bookmark-mapper";
+import { bookmarkWithTags, toBookmark } from "@/lib/bookmark-mapper";
 
 export default async function EditBookmarkLoader({ params }: EditBookmarkPageProps) {
     const { id: rawId } = await params;
@@ -15,14 +15,8 @@ export default async function EditBookmarkLoader({ params }: EditBookmarkPagePro
 
     const record = await prisma.bookmark.findUnique({
         where: { id },
-        include: {
-            bookmarkTags: {
-                include: {
-                    tag: true,
-                }
-            }
-        }
-    })
+        include: bookmarkWithTags
+    });
 
     if (!record) {
         notFound();
