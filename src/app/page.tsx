@@ -2,7 +2,17 @@ import BookmarkBrowserLoader from "@/src/components/BookmarkBrowserLoader";
 import AddBookmarkForm from "@/src/components/AddBookmarkForm";
 import { Suspense } from "react";
 
-export default async function HomePage() {
+export type HomePageProps = {
+    searchParams: Promise<{
+        search?: string;
+        favorites?: string;
+        tag?: string;
+    }>
+}
+
+export default async function HomePage({
+    searchParams,
+}: HomePageProps) {
     // const bookmarks: Bookmark[] = [
     //     {
     //         id: 1,
@@ -35,6 +45,7 @@ export default async function HomePage() {
     //     }
     // ];
 
+
     return (
         <main className="min-h-screen bg-slate-50 p-8">
             <h1 className="text-3xl font-bold text-slate-900">
@@ -48,7 +59,9 @@ export default async function HomePage() {
             <AddBookmarkForm />
 
             <Suspense fallback={<p className="mt-8 text-slate-400">Loading bookmarks...</p>}>
-                <BookmarkBrowserLoader />
+                <BookmarkBrowserLoader
+                    searchParams={searchParams}
+                />
             </Suspense>
         </main>
     );
